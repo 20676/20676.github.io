@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zona Sehat - Website Kesehatan Modern & Interaktif</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Three.js for 3D Human -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            /* --main-green: #2ecc40;
+            --dark-green: #20b37a; */
+            --light-green: #ffffff;
+            --white: #ffffff;
+            --gray: #fafafa;
+            --red: #e74c3c;
+            --blue: #01060b;
+            --shadow: 0 2px 8px rgba(255, 255, 255, 0.17);
+        }
+        html, body {
+            margin: 0;
+            height: 100%;
+        }
+        body {
+            margin: 0;
+            font-family: 'Nunito', Arial, sans-serif;
+            background: url('https://files.catbox.moe/a8ij17.jpg');
+            background-size: cover;
+            background-blend-mode: overlay;
+            color: #212121;
+            min-height: 100vh;
+        }
+        header {
+            background-color: rgb(0, 179, 255);
+            padding: 32px 0 24px 0;
+            text-align: center;
+            backdrop-filter: blur(3px);
+            position: relative;
+            box-shadow: 0 8px 24px rgba(44,204,64,0.11);
+            border-radius: 0 0 24px 24px;
+        }
+        .header-top {
+            position: absolute;
+            left: 32px;
+            top: 24px;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+        }
+        .header-logo {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            object-fit: cover;
+            background: #eafaf2;
+            box-shadow: 0 2px 8px rgba(32,179,122,0.08);
+        }
+        .header-kelompok {
+            font-size: 1.080rem;
+            font-weight: bold;
+            margin-left: 13px;
+            color: var(--dark-green);
+            letter-spacing: 1.1px;
+            font-family: 'Nunito', Arial, sans-serif;
+            background: rgb(255, 234, 0);
+            padding: 6px 18px;
+            border-radius: 18px;
+            /* box-shadow: 0 2px 6px rgba(44,204,64,0.11); */
+        }
+        @media (max-width:700px){
+            .header-top {
+                left: 10px;
+                top: 7px;
+                position:static;
+                margin-bottom: 0;
+                justify-content:center;
+            }
+            .header-kelompok {
+                font-size:0.98rem;
+                padding:4px 10px;
+                margin-left:8px;
+            }
+            .header-logo {
+                width:36px;
+                height:36px;
+            }
+        }
+        header h1 {
+            font-size: 2.55rem;
+            color: var(--main-green);
+            margin: 24px 0 8px 0;
+            line-height: 1.1;
+        }
+        header p {
+            font-size: 1.08rem;
+            color: #444;
+            margin: 0;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin: 18px 0 0 0;
+            flex-wrap: wrap;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--dark-green);
+            background: var(--white);
+            padding: 10px 26px;
+            border-radius: 24px;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+            transition: background 0.2s, color 0.2s;
+            margin-bottom: 8px;
+        }
+        nav a:hover, nav a.active {
+            background: var(--main-green);
+            color: var(--white);
+        }
+        main {
+            background: rgba(150, 213, 217, 0.98);
+            margin: 34px auto 24px auto;
+            border-radius: 22px;
+            box-shadow: 0 4px 32px rgb(0, 0, 0);
+            max-width: 1040px;
+            padding: 40px 48px;
+            position: relative;
+            z-index: 1;
+        }
+        @media (max-width:1150px){
+            main {max-width:96vw;}
+        }
+        @media (max-width:900px){
+            main { padding: 18px 3vw;}
+            .artikel-item { width: 100%; }
+            .artikel-list { flex-direction: column; gap: 18px;}
+        }
+        @media (max-width:600px){
+            main { padding: 10px 1vw;}
+            header h1 { font-size: 1.44rem; }
+        }
+        section {
+            margin-bottom: 39px;
+        }
+        section:last-child { margin-bottom: 0; }
+        h2 {
+            color: var(--main-green);
+            font-size: 1.42rem;
+            margin-top: 0;
+        }
+        ul {
+            padding-left: 18px;
+        }
+        .artikel-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin: 0;
+        }
+        .artikel-item {
+            background: var(--light-green);
+            padding: 22px 18px;
+            border-radius: 18px;
+            width: calc(33% - 22px);
+            min-width: 220px;
+            box-shadow: 0 2px 8px rgba(32,179,122,0.05);
+            transition: transform 0.16s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .artikel-item:hover {
+            transform: translateY(-8px) scale(1.03);
+        }
+        .artikel-item img {
+            max-width: 100%;
+            max-height: 150px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+        .artikel-item h3 {
+            font-size: 1.03rem;
+            color: var(--dark-green);
+            margin: 0 0 7px 0;
+            text-align: center;
+        }
+        .artikel-item p {
+            font-size: 0.98rem;
+            color: #222;
+            text-align: center;
+        }
+        .btn-konsul {
+            display: block;
+            margin: 32px auto 0 auto;
+            background: linear-gradient(90deg, var(--main-green), var(--dark-green));
+            color: white;
+            font-size: 1.15rem;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 28px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 24px rgba(44,204,64,0.18);
+            transition: background 0.22s, transform 0.18s;
+        }
+        .btn-konsul:hover {
+            background: linear-gradient(90deg, var(--dark-green), var(--main-green));
+            transform: scale(1.04);
+        }
+        /* PopUp Styles */
+        .popup-bg {
+            display:none;
+            position:fixed;
+            z-index:2000;
+            left:0;top:0;right:0;bottom:0;
+            background:rgba(32,179,122,0.11);
+        }
+        .popup {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 6px 32px rgba(44,204,64,0.23);
+            position:fixed;
+            top: 50%; left:50%;
+            transform: translate(-50%, -50%);
+            max-width: 480px;
+            width:90vw;
+            z-index:2500;
+            padding: 32px 24px;
+            display: none;
+            text-align: center;
+        }
+        .popup h3 { margin-top:0;}
+        .popup input, .popup textarea {
+            border: 1.5px solid var(--main-green);
+            border-radius: 8px;
+            margin: 8px 0;
+            padding: 10px 12px;
+            font-size:1rem;
+            width: 90%;
+        }
+        .popup textarea { resize:vertical; min-height:70px;}
+        .popup button {
+            margin-top:14px;
+            padding:10px 22px;
+            border:none;
+            background:var(--main-green);
+            color:#fff;
+            border-radius:8px;
+            font-weight:bold;
+            font-size:1.05rem;
+            cursor:pointer;
+        }
+        .popup .close-btn {
+            background:transparent;
+            color:var(--main-green);
+            border:none;
+            font-size:1.7rem;
+            position:absolute;
+            right:18px;
+            top:10px;
+            cursor:pointer;
+        }
+        .popup .thanks {
+            color:var(--main-green);
+            font-weight:bold;
+            margin-top:10px;
+        }
+        /* HMI/IMT FORM + 3D */
+        .imt-section {
+            background: var(--light-green);
+            border-radius: 18px;
+            padding: 32px 16px 32px 16px;
+            margin-bottom: 45px;
+            margin-top: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+        }
+        .imt-section h2 {
+            margin-top: 0;
+        }
+        .imt-form {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            margin: 10px 0 22px 0;
+        }
+        .imt-form label {
+            font-weight: bold;
+            color: var(--dark-green);
+        }
+        .imt-form input[type="number"] {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1.5px solid var(--main-green);
+            width: 90px;
+            font-size: 1rem;
+            margin-left: 5px;
+        }
+        .imt-form button {
+            background: var(--main-green);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 1.05rem;
+            padding: 9px 22px;
+            margin-left: 10px;
+            transition: background 0.18s;
+            cursor: pointer;
+        }
+        .imt-form button:hover {
+            background: var(--dark-green);
+        }
+        .imt-result {
+            margin-top: 10px;
+            font-weight: bold;
+            color: var(--blue);
+            min-height: 28px;
+        }
+        /* 3D human placeholder & canvas */
+        .threeD-container {
+            width: 290px;
+            height: 340px;
+            margin: 0 auto;
+            background: #d0f0db;
+            border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(32,179,122,0.08);
+        }
+        @media (max-width:700px){
+            .threeD-container { width:180px; height:220px;}
+            .imt-form label { font-size:0.98rem; }
+        }
+        /* End 3D Section */
+        /* QUIZ STYLE */
+        .quiz-section {
+            background: var(--light-green);
+            border-radius: 18px;
+            padding: 32px 16px;
+            margin-top: 44px;
+            margin-bottom: 26px;
+            box-shadow: var(--shadow);
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .quiz-content {
+            margin: 0 auto;
+            max-width: 550px;
+        }
+        .quiz-question {
+            font-size: 1.17rem;
+            color: var(--dark-green);
+            margin-bottom: 9px;
+            font-weight: bold;
+        }
+        .quiz-options {
+            margin-bottom: 12px;
+            padding-left: 0;
+        }
+        .quiz-options li {
+            list-style: none;
+            margin-bottom: 8px;
+        }
+        .quiz-options input[type=radio] { accent-color: var(--main-green);}
+        .quiz-submit {
+            background: green;
+            color: #fff;
+            border: none;
+            padding: 10px 26px;
+            border-radius: 12px;
+            font-size: 1.07rem;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .quiz-submit:disabled {
+            background: #b8dbb2;
+            color: #fff;
+        }
+        .quiz-feedback {
+            margin-top: 10px;
+            min-height: 24px;
+            font-weight: bold;
+        }
+        .quiz-feedback.correct { color: var(--main-green);}
+        .quiz-feedback.wrong { color: var(--red);}
+        .quiz-next {
+            margin-top: 18px;
+            background: var(--blue);
+            color: #ffffff;
+            border: none;
+            padding: 10px 26px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size:1.04rem;
+            cursor: pointer;
+        }
+        .quiz-result {
+            font-size: 1.16rem;
+            color: var(--main-green);
+            margin-top: 26px;
+            font-weight: bold;
+        }
+        footer {
+            margin: 44px 0 0 0;
+            background: rgba(25, 205, 255, 0.93);
+            color: #ffffff;
+            text-align:center;
+            border-radius: 12px 12px 0 0;
+            padding: 26px 8px 16px 8px;
+            font-size: 1.07rem;
+            letter-spacing: 0.018rem;
+            z-index: 2;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <!-- LOGO DAN KELOMPOK -->
+        <div class="header-top">
+            <img src="https://files.catbox.moe/t9v8ij.png" alt="Logo Ngide Bersama" class="header-logo" />
+            <span class="header-kelompok">Kelompok: Wong Suscesss</span>
+        </div>
+        <h1>Zona Sehat</h1>
+        <p>Portal Kesehatan Modern & Interaktif: Solusi, Informasi, dan Gaya Hidup Sehat untuk Semua</p>
+        <nav>
+            <a href="#artikel">Artikel</a>
+            <a href="#tips">Tips Sehat</a>
+            <a href="#gizi">Gizi & Nutrisi</a>
+            <a href="#penyakit">Penyakit Umum</a>
+            <a href="#cek-kesehatan">Cek Kesehatan</a>
+            <a href="#imt">HMI/IMT 3D</a>
+            <a href="#quiz">Quiz</a>
+            <a href="#konsultasi">Konsultasi</a>
+        </nav>
+    </header>
+    <main>
+       <section id="artikel">
+    <h2>Fakta Kesehatan</h2>
+    <div class="artikel-list">
+        <div class="artikel-item">
+            <img src="https://files.catbox.moe/83wcmr.jpg" alt="Olahraga">
+            <h3>Pentingnya Olahraga Rutin untuk Kesehatan Tubuh</h3>
+            <p>Olahraga merupakan salah satu kebiasaan paling penting untuk menjaga kesehatan secara menyeluruh. Dengan berolahraga secara rutin, tubuh tidak hanya menjadi lebih kuat, tetapi juga lebih tahan terhadap berbagai penyakit.</p>
+        </div>
+        <div class="artikel-item">
+            <img src="https://files.catbox.moe/i04gdi.jpg" alt="Makanan Sehat">
+            <h3>Menu Makanan Sehat untuk Sehari-hari</h3>
+            <p>Makanan sehat membantu tubuh tetap bugar, mendukung sistem imun, menjaga berat badan ideal, dan mencegah penyakit. Prinsip dasarnya adalah seimbang: mengandung karbohidrat, protein, lemak sehat, vitamin, dan mineral.</p>
+        </div>
+        <div class="artikel-item">
+            <img src="https://files.catbox.moe/0mavrw.jpg" alt="Cegah Diabetes">
+            <h3>Cara Mudah Mencegah Diabetes Sejak Dini</h3>
+            <p>Tips pola hidup yang mampu menurunkan risiko diabetes: batasi gula, rajin bergerak, dan rutin cek gula darah.</p>
+        </div>
+        <div class="artikel-item">
+            <img src="https://files.catbox.moe/1cvde4.jpg" alt="Tidur Berkualitas">
+            <h3>Manfaat Tidur Berkualitas untuk Kesehatan Mental dan Fisik</h3>
+            <p>Tidur cukup dan berkualitas sangat penting untuk memperbaiki fungsi otak, menjaga suasana hati, memperkuat daya tahan tubuh, dan memulihkan energi. Pola tidur teratur dapat mencegah stres serta berbagai penyakit kronis.</p>
+        </div>
+    </div>
+</section>
+        <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Zona Sehat</title>
+    <style>
+        section {
+            border: 2px solid #27ae60;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(39,174,96,0.08);
+            padding: 18px 22px 12px 22px;
+            margin-bottom: 24px;
+            background: #f8fff8;
+        }
+        section h2 {
+            color: #27ae60;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <title>Zona Sehat</title>
+    <style>
+        .border-tips {
+            border: 2.5px solid #27ae60; /* hijau */
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(39,174,96,0.08);
+            padding: 18px 22px 12px 22px;
+            margin-bottom: 24px;
+            background: #f8fff8;
+        }
+        .border-gizi {
+            border: 2.5px solid #2980b9; /* biru */
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(41,128,185,0.08);
+            padding: 18px 22px 12px 22px;
+            margin-bottom: 24px;
+            background: #f8fbff;
+        }
+        .border-penyakit {
+            border: 2.5px solid #e67e22; /* oranye */
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(230,126,34,0.09);
+            padding: 18px 22px 12px 22px;
+            margin-bottom: 24px;
+            background: #fffaf6;
+        }
+        .border-cek {
+            border: 2.5px solid #8e44ad; /* ungu */
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(142,68,173,0.09);
+            padding: 18px 22px 12px 22px;
+            margin-bottom: 24px;
+            background: #faf6ff;
+        }
+        section h2 {
+            margin-top: 0;
+        }
+        #tips h2 { color: #27ae60;}
+        #gizi h2 { color: #2980b9;}
+        #penyakit h2 { color: #e67e22;}
+        #cek-kesehatan h2 { color: #8e44ad;}
+    </style>
+</head>
+<body>
+    </style>
+</head>
+<body>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Zona Sehat</title>
+    <style>
+        ul {
+            list-style: none;      /* Hilangkan bullet */
+            padding-left: 0;       /* Hilangkan indent bawaan */
+            margin-left: 0;
+        }
+        .border-tips {
+            border: 2.5px solid #27ae60;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(39,174,96,0.08);
+            padding: 18px 22px 12px 22px;
+            margin-bottom: 24px;
+            background: #f8fff8;
+        }
+        .border-gizi {
+            border: 2.5px solid #2980b9;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(41,128,185,0.08);
+            padding: 18px 22px 12px 22px;
+            margin-bottom: 24px;
+            background: #f8fbff;
+        }
+        .border-penyakit {
+            border: 2.5px solid #e67e22;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(230,126,34,0.09);
+            padding: 18px 22px 12px 22px;
+            margin-bottom: 24px;
+            background: #fffaf6;
+        }
+        .border-cek {
+            border: 2.5px solid #8e44ad;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(142,68,173,0.09);
+            padding: 18px 22px 12px 22px;
+            margin-bottom: 24px;
+            background: #faf6ff;
+        }
+        section h2 {
+            margin-top: 0;
+        }
+        .section-img {
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto 12px auto;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.08);
+        }
+        #tips h2 { color: #27ae60;}
+        #gizi h2 { color: #2980b9;}
+        #penyakit h2 { color: #e67e22;}
+        #cek-kesehatan h2 { color: #8e44ad;}
+    </style>
+</head>
+<body>
+    <section id="tips" class="border-tips"style="text-align: center;style="text-align: center;
+        <div class="section-flex">
+            <div class="section-content">
+                <h2>Tips Hidup Sehat Setiap Hari</h2>
+                <img src="https://files.catbox.moe/e40t88.jpg" alt="Tips Hidup Sehat" class="section-img-right" />
+                <ul>
+                    <li>Minum air putih minimal 8 gelas/hari</li>
+                    <li>Konsumsi sayur dan buah tiap waktu makan</li>
+                    <li>Cukup tidur 7-9 jam setiap malam</li>
+                    <li>Rutin berolahraga, minimal 3x seminggu</li>
+                    <li>Kelola stres dengan relaksasi atau hobi</li>
+                    <li>Hindari konsumsi rokok dan alkohol berlebihan</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <section id="gizi" class="border-gizi" style="text-align: center;"style="text-align: center;>
+        <div class="section-flex">
+            <div class="section-content">
+                <h2>Gizi & Nutrisi</h2>
+                <img src="https://files.catbox.moe/i04gdi.jpg" alt="Gizi & Nutrisi" class="section-img-right" />
+                <ul>
+                    <li>Karbohidrat: Beras, kentang, ubi, jagung</li>
+                    <li>Protein: Ayam, telur, ikan, tahu, tempe</li>
+                    <li>Vitamin: Buah-buahan, sayur hijau, kacang-kacangan</li>
+                    <li>Lemak Sehat: Alpukat, kacang, minyak zaitun</li>
+                    <li>Serat: Sereal, gandum utuh, sayur buah</li>
+                    <li>Mineral: Konsumsi susu,ikan,sayuran hijau,pisang</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <section id="penyakit" class="border-penyakit"style="text-align: center;style="text-align: center;>
+        <div class="section-flex">
+            <div class="section-content">
+                <h2>Penyakit Umum & Pencegahannya</h2>
+                <img src="https://files.catbox.moe/gu5d33.jpg" alt="Penyakit & Pencegahan" class="section-img-right" />
+                <ul>
+                    <li><b>Diabetes Mellitus:</b> Kurangi gula & olahraga teratur</li>
+                    <li><b>Hipertensi:</b> Batasi garam & kelola stres</li>
+                    <li><b>Kolesterol Tinggi:</b> Konsumsi lemak sehat & sayuran</li>
+                    <li><b>ISPA:</b> Rajin cuci tangan & gunakan masker</li>
+                    <li><b>Maag:</b> Hindari makan pedas/berminyak berlebihan</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <section id="cek-kesehatan" class="border-cek"style="text-align: center;style="text-align: c>
+        <div class="section-flex">
+            <div class="section-content">
+                <h2>Self-Assessment Kesehatan Sederhana</h2>
+                <img src="https://files.catbox.moe/0mavrw.jpg" alt="Self-Assessment Kesehatan" class="section-img-right" />
+                <ul>
+                    <li>Tekanan darah normal: 100-120/70-80 mmHg</li>
+                    <li>Gula darah normal puasa: &lt; 100 mg/dL</li>
+                    <li>IMT normal: 18,5 - 24,9 (Indeks Massa Tubuh)</li>
+                    <li>Cek kesehatan rutin ke dokter minimal 1x/tahun</li>
+                    <li>Konsultasikan jika ada gejala:demam terus-menerus,nyeri dada,atau luka yang tak kunjung sembuh</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+        
+
+        <!-- QUIZ SECTION -->
+        <section id="quiz" class="quiz-section">
+            <h2 style="text-align:center;">Quiz Seputar Materi Zona Sehat</h2>
+            <div class="quiz-content" id="quiz-content"></div>
+        </section>
+
+        
+    </main>
+
+    <div class="popup-bg" id="popup-bg" onclick="closePopup()"></div>
+    <div class="popup" id="konsul-popup">
+        <button class="close-btn" onclick="closePopup()">&times;</button>
+        <h3>Konsultasi Kesehatan Cepat</h3>
+        <form id="form-konsul" autocomplete="off" onsubmit="return sendKonsul()">
+            <input type="text" id="nama" placeholder="Nama Anda" required><br/>
+            <input type="email" id="email" placeholder="Email Anda" required><br/>
+            <textarea id="pesan" placeholder="Tulis pertanyaan/keluhan..." required></textarea><br/>
+            <button type="submit">Kirim Konsultasi</button>
+        </form>
+        <div class="thanks" id="thanks-msg" style="display:none;">
+            Terima kasih! Konsultasi Anda telah terkirim.<br/>Admin akan membalas melalui email Anda.
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 Zona Sehat &mdash; Website Kesehatan Modern & Interaktif Indonesia. <br>
+        Kontak: info@zonasehat.com | Instagram: @zonasehat.id
+    </footer>
+
+    <script>
+        // Popup Konsultasi
+        function openPopup() {
+            document.getElementById('popup-bg').style.display = 'block';
+            document.getElementById('konsul-popup').style.display = 'block';
+            document.getElementById('form-konsul').style.display = '';
+            document.getElementById('thanks-msg').style.display = 'none';
+        }
+        function closePopup() {
+            document.getElementById('popup-bg').style.display = 'none';
+            document.getElementById('konsul-popup').style.display = 'none';
+        }
+        // Simulasi pengiriman konsultasi
+        function sendKonsul() {
+            document.getElementById('form-konsul').style.display = "none";
+            document.getElementById('thanks-msg').style.display = "";
+            setTimeout(closePopup, 3400);
+            return false;
+        }
+
+        // QUIZ Logic
+        
+                const quizData = [
+            {
+                question: "Apa jumlah minimal olahraga sedang yang disarankan WHO per minggu?",
+                options: [
+                    "30 menit",
+                    "75 menit",
+                    "150 menit",
+                    "200 menit"
+                ],
+                answer: 2,
+                explain: "Minimal waktu olahraga sedang adalah 150 menit per minggu menurut WHO dan juga dijelaskan di artikel Zona Sehat."
+            },
+            {
+                question: "Kombinasi menu sehat sehari-hari yang benar adalah ...",
+                options: [
+                    "Karbohidrat saja",
+                    "Protein saja",
+                    "Karbohidrat, protein, lemak sehat, vitamin, dan air",
+                    "Makan daging setiap hari"
+                ],
+                answer: 2,
+                explain: "Kombinasi menu sehat HARUS mengandung karbohidrat, protein, lemak sehat, vitamin, dan air."
+            },
+            {
+                question: "Salah satu cara MECEGAH diabetes sejak dini adalah ...",
+                options: [
+                    "Banyak tidur",
+                    "Mengonsumsi banyak gula",
+                    "Rajin bergerak & batasi gula",
+                    "Makan banyak lemak trans"
+                ],
+                answer: 2,
+                explain: "Rajin bergerak dan membatasi gula adalah kunci pencegahan diabetes dini."
+            },
+            {
+                question: "Berapakah kebutuhan minimal air putih per hari yang dianjurkan?",
+                options: [
+                    "2 gelas",
+                    "4 gelas",
+                    "8 gelas",
+                    "12 gelas"
+                ],
+                answer: 2,
+                explain: "Minimal kebutuhan air adalah 8 gelas/hari sesuai tips hidup sehat di Zona Sehat."
+            },
+            {
+                question: "Contoh sumber protein menurut materi di Zona Sehat adalah ...",
+                options: [
+                    "Ayam, telur, tahu, tempe",
+                    "Minyak goreng, margarin",
+                    "Gula pasir",
+                    "Beras merah"
+                ],
+                answer: 0,
+                explain: "Ayam, telur, tahu, tempe adalah sumber protein yang tercantum di bagian Gizi & Nutrisi."
+            },
+            {
+                question: "Penyakit yang dicegah dengan rajin cuci tangan dan pakai masker adalah ...",
+                options: [
+                    "ISPA",
+                    "Maag",
+                    "Diabetes",
+                    "Kolesterol tinggi"
+                ],
+                answer: 0,
+                explain: "Penyakit ISPA atau infeksi saluran pernafasan atas dicegah dengan cuci tangan dan masker."
+            },
+            {
+                question: "Nilai tekanan darah normal untuk dewasa menurut materi di atas adalah ...",
+                options: [
+                    "80/60 mmHg",
+                    "120/100 mmHg",
+                    "160/110 mmHg",
+                    "100-120/70-80 mmHg"
+                ],
+                answer: 3,
+                explain: "Tekanan darah normal dewasa: 100-120/70-80 mmHg, sesuai bagian self-assessment."
+            },
+            {
+                question: "Buah apa yang baik dikonsumsi untuk pencernaan sehat?",
+                options: [
+                    "Mangga dan alpukat",
+                    "Roti tawar",
+                    "Keripik kentang",
+                    "Daging sapi"
+                ],
+                answer: 0,
+                explain: "Mangga dan alpukat kaya serat baik untuk pencernaan, sesuai rekomendasi Gizi Seimbang."
+            },
+            {
+                question: "Apa efek merokok terhadap kesehatan jantung?",
+                options: [
+                    "Meningkatkan daya tahan tubuh",
+                    "Menurunkan risiko penyakit jantung",
+                    "Meningkatkan risiko penyakit jantung",
+                    "Tidak berpengaruh"
+                ],
+                answer: 2,
+                explain: "Merokok secara signifikan meningkatkan risiko penyakit jantung, sesuai edukasi Zona Sehat."
+            },
+            {
+                question: "Cara sederhana untuk mengurangi stres sehari-hari adalah ...",
+                options: [
+                    "Olahraga ringan dan cukup istirahat",
+                    "Tidak melakukan aktivitas",
+                    "Makan banyak makanan cepat saji",
+                    "Tidur sepanjang hari"
+                ],
+                answer: 0,
+                explain: "Olahraga ringan, meditasi, dan istirahat cukup efektif mengurangi stres, menurut tips kesehatan mental."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let correctCount = 0;
+
+        function renderQuiz() {
+            const content = document.getElementById('quiz-content');
+            if(currentQuestion < quizData.length){
+                const q = quizData[currentQuestion];
+                let optHtml = '';
+                for (let i=0; i<q.options.length; i++) {
+                    optHtml += `<li>
+                        <label>
+                            <input type="radio" name="quizopt" value="${i}" />
+                            ${q.options[i]}
+                        </label>
+                    </li>`;
+                }
+                content.innerHTML = `
+                    <div class="quiz-question">${currentQuestion+1}. ${q.question}</div>
+                    <ul class="quiz-options">${optHtml}</ul>
+                    <button class="quiz-submit" onclick="submitQuiz()" id="submitBtn">Jawab</button>
+                    <div class="quiz-feedback" id="quiz-feedback"></div>
+                `;
+            } else {
+                content.innerHTML = `
+                    <div class="quiz-result">
+                        Quiz selesai!<br>
+                        Skor kamu: <b>${correctCount} dari ${quizData.length}</b> soal benar.<br>
+                        ${correctCount >= 6 ? "Hebat! Pengetahuan kesehatanmu keren!" : (correctCount >= 4 ? "Lumayan, yuk pelajari lebih lanjut materi di atas 😊" : "Jangan patah semangat, baca lagi materi kesehatan di atas dan coba ulangi ya!")}
+                    </div>
+                    <button class="quiz-next" onclick="restartQuiz()">Ulangi Quiz</button>
+                `;
+            }
+        }
+
+        function submitQuiz() {
+            const q = quizData[currentQuestion];
+            const options = document.getElementsByName('quizopt');
+            let selected = -1;
+            for(let i=0;i<options.length;i++) if(options[i].checked) selected = i;
+            if(selected === -1){
+                document.getElementById('quiz-feedback').innerHTML = "<span class='wrong'>Pilih jawaban dulu ya!</span>";
+                return;
+            }
+            // Disable options & submit
+            for(let i=0;i<options.length;i++) options[i].disabled = true;
+            document.getElementById('submitBtn').disabled = true;
+
+            let feedbackEl = document.getElementById('quiz-feedback');
+            if(selected == q.answer){
+                correctCount++;
+                feedbackEl.innerHTML = `<span class="correct">Benar! 🎉</span> <br><small>${q.explain}</small>
+                    <br><button class="quiz-next" onclick="nextQuiz()">Soal Berikutnya &raquo;</button>`;
+            } else {
+                feedbackEl.innerHTML = `<span class="wrong">Salah!</span> <br><small>${q.explain}</small>
+                    <br><button class="quiz-next" onclick="nextQuiz()">Soal Berikutnya &raquo;</button>`;
+            }
+        }
+
+        function nextQuiz(){
+            currentQuestion++;
+            renderQuiz();
+        }
+        function restartQuiz(){
+            currentQuestion = 0;
+            correctCount = 0;
+            renderQuiz();
+        }
+        // Initial render
+        renderQuiz();
+    </script>
+</body>
+</html>
